@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant</title>
+  <link rel="icon" id="favicon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card" autocomplete="off">
+      <div class="orb orb-large" data-state="idle"><span class="orb-letter"></span></div>
+      <h1 id="login-name" class="brand"></h1>
+      <p id="login-tagline" class="tagline"></p>
+
+      <label for="login-id" id="login-id-label"></label>
+      <input id="login-id" name="user_id" type="text" inputmode="text" required maxlength="128" autofocus>
+
+      <div id="verify-row" hidden>
+        <label for="login-verify" id="login-verify-label"></label>
+        <input id="login-verify" name="verify" type="password" maxlength="128">
+      </div>
+
+      <p id="login-error" class="form-error" role="alert"></p>
+      <button type="submit" class="primary" id="login-submit">Sign in</button>
+    </form>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <aside id="rail" class="rail" aria-label="Conversations">
+      <div class="rail-head">
+        <div class="orb orb-small" data-state="idle"><span class="orb-letter"></span></div>
+        <span id="rail-name" class="brand"></span>
+      </div>
+      <button id="new-chat" class="ghost wide" type="button">New chat</button>
+      <nav id="sessions" class="sessions" aria-label="Past chats"></nav>
+      <div class="rail-foot">
+        <div class="who">
+          <span id="who-name" class="who-name"></span>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <button id="sign-out" class="ghost small" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <header class="stage-head">
+        <button id="open-rail" class="icon-btn only-mobile" type="button" aria-label="Open conversations">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+        </button>
+        <div class="orb orb-small" id="head-orb" data-state="idle"><span class="orb-letter"></span></div>
+        <div class="head-text">
+          <span id="head-name" class="brand"></span>
+          <span id="head-status" class="head-status" aria-live="polite">Ready</span>
+        </div>
+      </header>
+
+      <div id="scroller" class="scroller">
+        <div class="column">
+          <section id="empty" class="empty">
+            <p id="empty-greeting" class="empty-greeting"></p>
+            <div id="chips" class="chips"></div>
+          </section>
+          <div id="thread" class="thread" role="log" aria-live="polite" aria-relevant="additions"></div>
+        </div>
+      </div>
+
+      <form id="composer" class="composer">
+        <div class="column">
+          <div class="composer-box">
+            <textarea id="input" rows="1" maxlength="2000" aria-label="Your message" required></textarea>
+            <button id="send" class="send" type="submit" aria-label="Send message">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

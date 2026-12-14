@@ -1,0 +1,18 @@
+langchain>=1.0
+langchain-core>=1.0
+langchain-aws>=1.0
+langchain-tavily>=0.2
+langchain-text-splitters>=1.0
+langgraph>=1.0
+chromadb>=1.0
+pymongo>=4.6
+sqlalchemy>=2.0
+pymysql>=1.1
+cryptography>=42
+pypdf>=4.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+itsdangerous>=2.1
+python-dotenv>=1.0
+# Only if you choose LLM_PROVIDER=ollama or EMBEDDING_PROVIDER=ollama:
+# langchain-ollama>=1.0
